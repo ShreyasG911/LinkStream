@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
-import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, FastForward, Film, AlertTriangle, RefreshCw, Zap, Clock, ShieldAlert } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, FastForward, Film, AlertTriangle, RefreshCw, Zap, Clock, ShieldAlert, RotateCcw, RotateCw } from 'lucide-react';
 import { addToHistory, updateHistoryTime } from '../utils/history';
 
 export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
+  const autoSwitchCountRef = useRef(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -13,12 +14,27 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
   const [error, setError] = useState(null);
   const [resumedTime, setResumedTime] = useState(null);
   const [streamType, setStreamType] = useState('MP4 / Direct');
+  const [autoSwitchingMsg, setAutoSwitchingMsg] = useState(null);
 
   // Determine actual stream source (proxy or direct) using environment variable for production deployment
   const proxyBaseUrl = import.meta.env.VITE_PROXY_URL || 'http://localhost:5000';
   const actualSrc = isProxy 
     ? `${proxyBaseUrl}/api/proxy?url=${encodeURIComponent(url)}` 
     : url;
+
+  const triggerAutoSwitch = (errorMsg) => {
+    if (autoSwitchCountRef.current < 1 && onToggleProxy) {
+      autoSwitchCountRef.current += 1;
+      const nextMode = !isProxy ? 'Proxy Stream' : 'Direct Stream';
+      console.log(`Stream failed on ${isProxy ? 'Proxy' : 'Direct'}, auto-switching to ${nextMode}...`);
+      setAutoSwitchingMsg(`⚡ Playback failed on ${isProxy ? 'Proxy' : 'Direct'}. Auto-switching to ${nextMode}...`);
+      setError(null);
+      onToggleProxy();
+    } else {
+      setError(errorMsg || 'Stream playback failed on both Direct and Proxy modes. The link may be expired, offline, or DRM protected.');
+      setAutoSwitchingMsg(null);
+    }
+  };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -39,15 +55,14 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
         hlsInstance = new Hls({ enableWorker: true });
         hlsInstance.loadSource(actualSrc);
         hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          autoSwitchCountRef.current = 0;
+          setAutoSwitchingMsg(null);
+        });
         hlsInstance.on(Hls.Events.ERROR, (event, data) => {
           if (data.fatal) {
             console.error('HLS error:', data);
-            if (!isProxy && onToggleProxy) {
-              console.log('Direct HLS failed, automatically switching to Proxy Stream...');
-              onToggleProxy();
-            } else {
-              setError('HLS stream encountered a fatal error. Try toggling Proxy Stream.');
-            }
+            triggerAutoSwitch('HLS stream encountered a fatal error. The link may be expired or offline.');
           }
         });
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
@@ -66,14 +81,13 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
         if (window.dashjs) {
           dashInstance = window.dashjs.MediaPlayer().create();
           dashInstance.initialize(video, actualSrc, true);
+          dashInstance.on(window.dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
+            autoSwitchCountRef.current = 0;
+            setAutoSwitchingMsg(null);
+          });
           dashInstance.on(window.dashjs.MediaPlayer.events.ERROR, (err) => {
             console.error('DASH error:', err);
-            if (!isProxy && onToggleProxy) {
-              console.log('Direct DASH failed, automatically switching to Proxy Stream...');
-              onToggleProxy();
-            } else {
-              setError('DASH stream playback error. Try toggling Proxy Stream.');
-            }
+            triggerAutoSwitch('DASH stream playback error.');
           });
         }
       };
@@ -102,7 +116,11 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
     addToHistory(url, typeToSave);
 
     // Auto Play attempt
-    video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    video.play().then(() => {
+      setIsPlaying(true);
+      autoSwitchCountRef.current = 0;
+      setAutoSwitchingMsg(null);
+    }).catch(() => setIsPlaying(false));
 
     return () => {
       if (hlsInstance) hlsInstance.destroy();
@@ -114,6 +132,9 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
   const handleLoadedMetadata = () => {
     const video = videoRef.current;
     if (!video) return;
+
+    autoSwitchCountRef.current = 0;
+    setAutoSwitchingMsg(null);
 
     const storageKey = `linkstream_time_${url}`;
     const savedTime = localStorage.getItem(storageKey);
@@ -138,12 +159,13 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
   };
 
   const handleError = () => {
-    if (!isProxy && onToggleProxy) {
-      console.log('Direct video playback failed, automatically switching to Proxy Stream...');
-      onToggleProxy();
-    } else {
-      setError('Failed to load video stream directly. This is usually caused by strict browser CORS restrictions on external cloud URLs.');
-    }
+    triggerAutoSwitch('Failed to load video stream directly. This is usually caused by strict browser CORS restrictions on external cloud URLs.');
+  };
+
+  const seekRelative = (seconds) => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + seconds));
   };
 
   const togglePlay = () => {
@@ -198,6 +220,14 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
   return (
     <div className={`transition-all duration-300 ${isTheater ? 'max-w-none w-full' : 'max-w-5xl mx-auto'}`}>
       
+      {/* Auto-switching notification badge */}
+      {autoSwitchingMsg && (
+        <div className="mb-3 px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 animate-pulse shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+          <Zap className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
+          <span>{autoSwitchingMsg}</span>
+        </div>
+      )}
+
       {/* Stream Info Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
         <div className="flex items-center gap-2.5">
@@ -291,19 +321,32 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
         )}
       </div>
 
-      {/* Extra Controls Bar (Speed & PiP helper) */}
-      <div className="mt-3 flex items-center justify-between px-2 text-xs text-slate-400">
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Native HTML5 & Web Audio Controls
-          </span>
+      {/* Touch-Friendly Mobile Extra Controls Bar (Speed, Quick Seek & PiP helper) */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-400">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={() => seekRelative(-10)}
+            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-slate-300 hover:text-white border border-white/10 font-medium transition-all flex items-center gap-1.5 shadow-sm"
+            title="Rewind 10 seconds"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-neon-blue" />
+            <span>-10s</span>
+          </button>
+
+          <button
+            onClick={() => seekRelative(10)}
+            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-slate-300 hover:text-white border border-white/10 font-medium transition-all flex items-center gap-1.5 shadow-sm"
+            title="Forward 10 seconds"
+          >
+            <RotateCw className="w-3.5 h-3.5 text-neon-cyan" />
+            <span>+10s</span>
+          </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={changeSpeed}
-            className="px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-white border border-white/10 font-mono transition-colors flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-white border border-white/10 font-mono transition-all flex items-center gap-1 shadow-sm"
             title="Change Playback Speed"
           >
             <FastForward className="w-3.5 h-3.5 text-neon-cyan" />
@@ -312,9 +355,9 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
 
           <button
             onClick={togglePiP}
-            className="px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors sm:inline-block hidden"
+            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-white border border-white/10 transition-all flex items-center gap-1.5 shadow-sm"
           >
-            Picture-in-Picture
+            <span>PiP Mode</span>
           </button>
         </div>
       </div>
