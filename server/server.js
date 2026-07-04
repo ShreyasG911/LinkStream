@@ -191,6 +191,26 @@ app.get('/api/proxy', async (req, res) => {
   }
 });
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Serve static files from Vite production build
+const clientBuildPath = path.join(__dirname, '../client/dist');
+app.use(express.static(clientBuildPath));
+
+// Handle React Router SPA navigation (serve index.html for all non-API routes)
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  res.sendFile(path.join(clientBuildPath, 'index.html'), (err) => {
+    if (err) {
+      res.status(404).send('LinkStream Frontend build not found. Run "npm run build" first.');
+    }
+  });
+});
+
 app.listen(PORT, () => {
-  console.log(`🎬 LinkStream Multi-Tier Proxy Server running on http://localhost:${PORT}`);
+  console.log(`🎬 LinkStream Multi-Tier Proxy & Web Server running on http://localhost:${PORT}`);
 });

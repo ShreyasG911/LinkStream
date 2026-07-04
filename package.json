@@ -1,0 +1,15 @@
+{
+  "name": "linkstream-fullstack",
+  "version": "1.0.0",
+  "description": "LinkStream Full-Stack Streaming Application (Unified Deployment)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "node server/server.js",
+    "dev": "npm run dev --prefix client"
+  },
+  "author": "ShreyasG911",
+  "license": "MIT"
+}
