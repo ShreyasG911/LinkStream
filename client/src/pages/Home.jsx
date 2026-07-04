@@ -75,14 +75,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-12">
+    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-12 overflow-x-hidden w-full max-w-full relative">
       
       {/* Hero Section */}
-      <div className="max-w-4xl mx-auto text-center relative">
+      <div className="max-w-4xl mx-auto text-center relative w-full">
         
         {/* Glow Effects */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-neon-cyan/15 rounded-full blur-[120px] pointer-events-none"></div>
-        <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-neon-purple/15 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-neon-cyan/15 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-1/3 left-1/3 w-60 h-60 sm:w-80 sm:h-80 bg-neon-purple/15 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none"></div>
 
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-300 mb-6 shadow-lg animate-fadeIn">
           <Sparkles className="w-4 h-4 text-neon-cyan animate-pulse" />

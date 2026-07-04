@@ -254,7 +254,7 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
             title="Toggle server proxy to bypass strict CORS restrictions"
           >
             <Zap className={`w-3.5 h-3.5 ${isProxy ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}`} />
-            <span>{isProxy ? 'Proxy Active (CORS Bypassed)' : 'Try Proxy Stream'}</span>
+            <span>{isProxy ? 'Play with Direct stream' : 'Play with Proxy'}</span>
           </button>
 
           <button
@@ -300,7 +300,7 @@ export default function VideoPlayer({ url, isProxy, onToggleProxy }) {
                 className="btn-primary py-3 px-6 text-sm bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold shadow-[0_0_20px_rgba(245,158,11,0.4)]"
               >
                 <Zap className="w-4 h-4 fill-black" />
-                <span>{isProxy ? 'Switch to Direct Stream' : 'Try Proxy Stream (Bypass CORS)'}</span>
+                <span>{isProxy ? 'Play with Direct stream' : 'Play with Proxy'}</span>
               </button>
 
               <button

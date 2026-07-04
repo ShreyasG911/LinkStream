@@ -69,8 +69,8 @@ export default function Watch() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] px-4 sm:px-6 lg:px-8 py-8">
-      <div className="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+    <div className="min-h-[calc(100vh-4rem)] px-4 sm:px-6 lg:px-8 py-6 overflow-x-hidden w-full max-w-full relative">
+      <div className="max-w-5xl mx-auto mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
         
         {/* Navigation & Title */}
         <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
@@ -83,17 +83,14 @@ export default function Watch() {
           </Link>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-neon-cyan shrink-0">
+              <span className="text-xs font-bold uppercase tracking-wider text-neon-cyan shrink-0 hidden sm:inline">
                 Now Streaming
               </span>
-              <span className="text-slate-600">&bull;</span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-400 truncate">
+              <span className="text-slate-600 hidden sm:inline">&bull;</span>
+              <span className="text-sm font-semibold text-white truncate">
                 {getDomain(videoUrl)}
               </span>
             </div>
-            <h1 className="text-sm sm:text-xl font-bold text-white truncate w-full" title={videoUrl}>
-              {videoUrl}
-            </h1>
           </div>
         </div>
 
