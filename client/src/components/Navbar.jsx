@@ -29,20 +29,21 @@ export default function Navbar() {
           </Link>
 
           {/* Nav Actions */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <button
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-sm font-medium transition-all duration-200"
+              className="flex items-center justify-center p-2 sm:px-3.5 sm:py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-sm font-medium transition-all duration-200"
+              title="How It Works"
             >
-              <Info className="w-4 h-4 text-neon-cyan" />
-              <span className="hidden sm:inline">How It Works</span>
+              <Info className="w-4 h-4 text-neon-cyan shrink-0" />
+              <span className="hidden sm:inline ml-1.5">How It Works</span>
             </button>
 
             <a
               href="https://github.com"
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-all duration-200"
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-all duration-200 shrink-0"
               title="GitHub Repository"
             >
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -53,9 +54,9 @@ export default function Navbar() {
             {location.pathname !== '/' && (
               <Link
                 to="/"
-                className="btn-primary py-2 px-4 text-sm font-semibold shadow-[0_0_15px_rgba(0,242,254,0.3)]"
+                className="btn-primary py-1.5 px-3 sm:py-2 sm:px-4 text-xs sm:text-sm font-semibold shadow-[0_0_15px_rgba(0,242,254,0.3)] shrink-0 flex items-center gap-1 sm:gap-1.5"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>New Stream</span>
               </Link>
             )}

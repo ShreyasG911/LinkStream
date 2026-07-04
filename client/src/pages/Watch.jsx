@@ -70,10 +70,10 @@ export default function Watch() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] px-4 sm:px-6 lg:px-8 py-8">
-      <div className="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
         
         {/* Navigation & Title */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
           <Link
             to="/"
             className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors shrink-0"
@@ -81,17 +81,17 @@ export default function Watch() {
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-neon-cyan">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-neon-cyan shrink-0">
                 Now Streaming
               </span>
               <span className="text-slate-600">&bull;</span>
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-[10px] sm:text-xs font-semibold text-slate-400 truncate">
                 {getDomain(videoUrl)}
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-bold text-white truncate max-w-xl sm:max-w-2xl" title={videoUrl}>
+            <h1 className="text-sm sm:text-xl font-bold text-white truncate w-full" title={videoUrl}>
               {videoUrl}
             </h1>
           </div>
@@ -102,11 +102,11 @@ export default function Watch() {
           href={videoUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs font-medium transition-colors self-start sm:self-auto shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs font-medium transition-colors w-full sm:w-auto shrink-0"
           title="Open direct media link in new tab"
         >
           <span>Open Raw Source</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
         </a>
       </div>
 

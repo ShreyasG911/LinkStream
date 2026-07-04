@@ -89,38 +89,38 @@ export default function Home() {
           <span>Stream Any Video URL Instantly</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6">
+        <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 sm:mb-6 leading-tight">
           Stream Videos Without <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple bg-clip-text text-transparent">
             Storing A Single Byte.
           </span>
         </h1>
 
-        <p className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 font-normal leading-relaxed">
+        <p className="text-sm sm:text-xl text-slate-300 max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-relaxed px-2">
           A lightweight web application that plays videos directly from your URL. 
           No database, no video uploads, no login required. Just pure streaming.
         </p>
 
         {/* Core Guarantees Banner */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-bold text-slate-300 mb-12">
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-xs sm:text-sm font-bold text-slate-300 mb-10 sm:mb-12 px-2">
+          <span className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
             <span className="text-red-400">❌</span> No Login
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
+          <span className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
             <span className="text-red-400">❌</span> No Database
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
+          <span className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
             <span className="text-red-400">❌</span> No Video Upload
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
+          <span className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-dark-800/80 border border-white/10">
             <span className="text-emerald-400">⚡</span> Instant Play
           </span>
         </div>
 
         {/* Input Card */}
-        <div className="max-w-2xl mx-auto glass-panel rounded-2xl p-4 sm:p-6 mb-12 relative z-10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+        <div className="max-w-2xl mx-auto glass-panel rounded-2xl p-4 sm:p-6 mb-12 relative z-10 shadow-[0_0_50px_rgba(0,0,0,0.5)] w-full">
           <form onSubmit={handlePlay} className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-grow">
+            <div className="relative flex-grow min-w-0">
               <input
                 type="text"
                 value={url}
@@ -129,13 +129,13 @@ export default function Home() {
                   if (error) setError('');
                 }}
                 placeholder="Paste video URL here (e.g., https://.../video.mp4 or .m3u8)"
-                className="w-full glass-input text-sm sm:text-base pr-10 focus:shadow-[0_0_20px_rgba(0,242,254,0.2)]"
+                className="w-full glass-input text-xs sm:text-base pr-12 focus:shadow-[0_0_20px_rgba(0,242,254,0.2)]"
               />
               {url && (
                 <button
                   type="button"
                   onClick={() => setUrl('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs px-1.5 py-0.5 rounded bg-white/10"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1 rounded bg-white/10"
                 >
                   Clear
                 </button>
@@ -144,9 +144,9 @@ export default function Home() {
 
             <button
               type="submit"
-              className="btn-primary py-3.5 px-8 text-base font-bold shrink-0 shadow-[0_0_25px_rgba(0,242,254,0.3)] hover:shadow-[0_0_35px_rgba(0,242,254,0.6)]"
+              className="btn-primary py-3.5 px-8 text-base font-bold shrink-0 shadow-[0_0_25px_rgba(0,242,254,0.3)] hover:shadow-[0_0_35px_rgba(0,242,254,0.6)] w-full sm:w-auto"
             >
-              <Play className="w-5 h-5 fill-dark-900" />
+              <Play className="w-5 h-5 fill-dark-900 shrink-0" />
               <span>Play Stream</span>
             </button>
           </form>
@@ -158,7 +158,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-between text-[11px] text-slate-500 px-1">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 px-1">
             <span>Supports MP4, WebM, Apple HLS (.m3u8), and DASH (.mpd)</span>
             <span className="hidden sm:inline">Press Enter ↵ to stream</span>
           </div>
@@ -166,15 +166,15 @@ export default function Home() {
 
         {/* Local Watch History Section */}
         {history.length > 0 && (
-          <div className="max-w-3xl mx-auto mb-16 animate-fadeIn">
+          <div className="max-w-3xl mx-auto mb-16 animate-fadeIn w-full">
             <div className="flex items-center justify-between mb-4 px-1">
               <div className="flex items-center gap-2 text-xs font-semibold text-neon-cyan uppercase tracking-wider">
-                <History className="w-4 h-4" />
-                <span>Your Recent Streams (Stored Locally)</span>
+                <History className="w-4 h-4 shrink-0" />
+                <span>Your Recent Streams</span>
               </div>
               <button
                 onClick={handleClearHistory}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-medium transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-medium transition-colors shrink-0"
                 title="Clear all local watch history"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -182,27 +182,27 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 w-full">
               {history.map((item, idx) => (
                 <div
                   key={idx}
                   onClick={() => handlePlay(null, item.url)}
-                  className="glass-card p-4 rounded-xl flex items-center justify-between gap-4 cursor-pointer group hover:bg-white/[0.06] hover:scale-[1.005] transition-all duration-200"
+                  className="glass-card p-3.5 sm:p-4 rounded-xl flex items-center justify-between gap-3 sm:gap-4 cursor-pointer group hover:bg-white/[0.06] hover:scale-[1.005] transition-all duration-200 w-full min-w-0"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0 group-hover:bg-neon-cyan group-hover:text-dark-900 group-hover:border-neon-cyan transition-all">
-                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                      <Play className="w-4 h-4 fill-current ml-0.5 shrink-0" />
                     </div>
-                    <div className="min-w-0 text-left">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                    <div className="min-w-0 flex-1 text-left">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 shrink-0">
                           {item.domain}
                         </span>
-                        <span className="text-[11px] text-neon-cyan font-medium">
+                        <span className="text-[11px] text-neon-cyan font-medium shrink-0">
                           {item.streamType}
                         </span>
                       </div>
-                      <p className="text-sm font-semibold text-white truncate group-hover:text-neon-cyan transition-colors" title={item.url}>
+                      <p className="text-xs sm:text-sm font-semibold text-white truncate w-full group-hover:text-neon-cyan transition-colors" title={item.url}>
                         {item.url}
                       </p>
                       {item.currentTime > 5 && (
@@ -215,7 +215,7 @@ export default function Home() {
 
                   <button
                     onClick={(e) => handleRemoveItem(e, item.url)}
-                    className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-white/5 transition-colors shrink-0"
+                    className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-white/5 transition-colors shrink-0 ml-1"
                     title="Remove from history"
                   >
                     <X className="w-4 h-4" />

@@ -40,24 +40,24 @@ export default function ShareButton({ videoUrl }) {
         <div className="absolute -right-20 -bottom-20 w-60 h-60 bg-neon-purple/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -left-20 -top-20 w-60 h-60 bg-neon-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-purple/20 to-neon-cyan/20 border border-white/10 flex items-center justify-center text-neon-cyan shadow-[0_0_20px_rgba(0,242,254,0.15)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10 w-full min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-purple/20 to-neon-cyan/20 border border-white/10 flex items-center justify-center text-neon-cyan shadow-[0_0_20px_rgba(0,242,254,0.15)] shrink-0">
               <Share2 className="w-6 h-6" />
             </div>
-            <div>
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                Share Instant Stream Link
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold text-white flex flex-wrap items-center gap-2">
+                <span>Share Instant Stream Link</span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] uppercase font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  No DB Stored
+                  No DB
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">Anyone opening this link sees and streams the video immediately.</p>
+              <p className="text-xs text-slate-400 truncate">Anyone opening this link sees and streams the video immediately.</p>
             </div>
           </div>
 
           {/* Toggle Base64 vs Query Param */}
-          <div className="flex items-center gap-2 bg-dark-900/80 p-1 rounded-xl border border-white/10 self-start sm:self-auto">
+          <div className="flex items-center gap-2 bg-dark-900/80 p-1 rounded-xl border border-white/10 self-start sm:self-auto shrink-0">
             <button
               onClick={() => setUseBase64(true)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -66,7 +66,7 @@ export default function ShareButton({ videoUrl }) {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>Clean Base64</span>
             </button>
             <button
@@ -83,8 +83,8 @@ export default function ShareButton({ videoUrl }) {
         </div>
 
         {/* Share Input Field & Copy Actions */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 relative z-10">
-          <div className="relative w-full">
+        <div className="flex flex-col sm:flex-row items-center gap-3 relative z-10 w-full min-w-0">
+          <div className="relative w-full min-w-0">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
               <LinkIcon className="w-4 h-4" />
             </div>
@@ -93,25 +93,25 @@ export default function ShareButton({ videoUrl }) {
               readOnly
               value={shareUrl}
               onClick={(e) => e.target.select()}
-              className="w-full glass-input pl-10 pr-4 py-3 font-mono text-xs sm:text-sm text-slate-200 bg-black/50 border-white/15 cursor-pointer focus:border-neon-cyan"
+              className="w-full min-w-0 glass-input pl-10 pr-4 py-3 font-mono text-xs sm:text-sm text-slate-200 bg-black/50 border-white/15 cursor-pointer focus:border-neon-cyan truncate"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
             <button
               onClick={handleCopy}
-              className={`btn-primary py-3 px-6 text-sm font-bold w-full sm:w-auto transition-all ${
+              className={`btn-primary py-3 px-6 text-sm font-bold flex-1 sm:flex-initial sm:w-auto transition-all ${
                 copied ? 'from-emerald-400 to-teal-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]' : ''
               }`}
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4" />
+                  <Check className="w-4 h-4 shrink-0" />
                   <span>Copied! ✅</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4" />
+                  <Copy className="w-4 h-4 shrink-0" />
                   <span>Copy Link</span>
                 </>
               )}
@@ -119,11 +119,11 @@ export default function ShareButton({ videoUrl }) {
 
             <button
               onClick={() => setShowQrModal(true)}
-              className="btn-secondary py-3 px-4 text-sm"
+              className="btn-secondary py-3 px-4 text-sm shrink-0"
               title="Generate QR Code"
             >
-              <QrCode className="w-4 h-4 text-neon-cyan" />
-              <span className="sm:hidden">QR Code</span>
+              <QrCode className="w-4 h-4 text-neon-cyan shrink-0" />
+              <span className="hidden sm:inline">QR Code</span>
             </button>
           </div>
         </div>
